@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/lu`, `/go/lu`, `/privacy-policy`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/go/lu`, `/privacy-policy`).
 
 ## Configuration (`config/site.config.json`)
 

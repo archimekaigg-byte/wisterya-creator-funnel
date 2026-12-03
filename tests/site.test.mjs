@@ -61,3 +61,7 @@ test("stats page is noindex and its data is encrypted", async () => {
   assert.doesNotMatch(data, /"visitors"|"pageviews"|"name"/);
   assert.ok(JSON.parse(data).ct);
 });
+
+test("/me is an exact copy of the home page", () => {
+  assert.equal(read('src/pages/me.astro'), read('src/pages/index.astro'));
+});
