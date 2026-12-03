@@ -1,0 +1,60 @@
+---
+import config from '../../config/site.config.json';
+import Layout from '../components/Layout.astro';
+const tracking = config.tracking_attivo;
+const inApp = config.apri_nel_browser;
+// A placeholder address is never shown as if it were a real contact.
+const email = config.email_contatto.endsWith('@example.com') ? null : config.email_contatto;
+---
+<Layout title={`Privacy Policy | ${config.nome}`} description={`Privacy policy of the ${config.nome} website.`} canonicalPath="/privacy-policy" inApp={false}>
+  <main class="policy-shell">
+    <a href={`/${config.slug}`}>← Back to profile</a>
+    <h1>Privacy Policy</h1>
+    <nav class="policy-switch" aria-label="Policy language"><button type="button" data-lang="it" aria-pressed="true">Italiano</button><button type="button" data-lang="en" aria-pressed="false">English</button></nav>
+
+    <section data-section="it" lang="it">
+      <h2>Titolare e contatti</h2>
+      <p>Sito di {config.nome}. {email ? <>Per richieste sulla privacy: <a href={`mailto:${email}`}>{email}</a>.</> : 'Il contatto per le richieste sulla privacy è in fase di aggiornamento.'}</p>
+      <h2>Dati trattati</h2>
+      <p>Il sito è ospitato da Vercel, che per erogare le pagine e proteggere il servizio tratta nei propri log tecnici dati come indirizzo IP, data e ora, pagina richiesta e tipo di browser. La base giuridica è il legittimo interesse al funzionamento e alla sicurezza del sito.</p>
+      {tracking
+        ? <p>Il sito registra inoltre la visita alla seconda pagina: data e ora, paese ricavato dalle intestazioni dell'hosting, sito di provenienza, tipo di browser e un'impronta (hash) dell'indirizzo IP. Gli eventi finiscono nei log di Vercel e, se è configurato un archivio Upstash Redis, vi restano fino a 30 giorni.</p>
+        : <p>Il sito usa Vercel Web Analytics per contare in forma aggregata visite e pagine viste (paese, tipo di dispositivo, browser, sito di provenienza). Non usa cookie, non identifica le singole persone e non le segue tra siti diversi. I dati sono consultabili solo dai gestori del sito.</p>}
+      <h2>Cookie e browser</h2>
+      <p>Le pagine del sito non impostano cookie di profilazione e non caricano strumenti pubblicitari di terze parti.</p>
+      {inApp && <p>Per chiedere l'apertura nel browser quando la pagina è vista dentro Instagram, il sito legge sul tuo dispositivo il tipo di browser. Queste informazioni non vengono inviate al sito. Il pulsante «Copy link» copia l'indirizzo della pagina negli appunti.</p>}
+      <h2>Verifica dell'età</h2>
+      <p>Questo sito non chiede né registra la tua età. La verifica 18+ è gestita dal servizio esterno a cui il pulsante porta.</p>
+      <h2>Collegamenti esterni</h2>
+      <p>I collegamenti portano a servizi di terzi, tra cui Bouncy e Instagram, che trattano i dati secondo le proprie informative.</p>
+      <h2>Diritti</h2>
+      <p>Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione o opporti al trattamento. Puoi inoltre presentare reclamo al Garante per la protezione dei dati personali.</p>
+    </section>
+
+    <section data-section="en" lang="en" hidden>
+      <h2>Controller and contact</h2>
+      <p>Website of {config.nome}. {email ? <>Privacy requests: <a href={`mailto:${email}`}>{email}</a>.</> : 'The contact address for privacy requests is being updated.'}</p>
+      <h2>Data processed</h2>
+      <p>The site is hosted by Vercel, which processes technical log data such as IP address, date and time, requested page and browser type in order to deliver the pages and protect the service. The legal basis is the legitimate interest in running a secure website.</p>
+      {tracking
+        ? <p>The site also records visits to the second page: date and time, country from hosting headers, referring site, browser type and a hash of the IP address. Events go to Vercel logs and, if an Upstash Redis store is configured, are kept there for up to 30 days.</p>
+        : <p>The site uses Vercel Web Analytics to count visits and page views in aggregate form (country, device type, browser, referring site). It uses no cookies, does not identify individuals and does not track them across sites. Only the site operators can see the data.</p>}
+      <h2>Cookies and browser</h2>
+      <p>The pages set no profiling cookies and load no third-party advertising tools.</p>
+      {inApp && <p>To ask you to open the page in your browser when it is viewed inside Instagram, the site reads your browser type on your device. This information is not sent to the site. “Copy link” copies the page address to your clipboard.</p>}
+      <h2>Age verification</h2>
+      <p>This site does not ask for or record your age. The 18+ check is handled by the external service the button leads to.</p>
+      <h2>External links</h2>
+      <p>Links lead to third-party services, including Bouncy and Instagram, which process data under their own policies.</p>
+      <h2>Your rights</h2>
+      <p>Where the GDPR grants them, you may request access, rectification, erasure or restriction, or object to processing. You may also complain to your data protection authority.</p>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
+      const lang=button.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String((b as HTMLElement).dataset.lang===lang)));
+      document.querySelectorAll<HTMLElement>('[data-section]').forEach(s=>{s.hidden=s.dataset.section!==lang;});
+    }));
+  </script>
+</Layout>

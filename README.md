@@ -1,0 +1,16 @@
+# Lu creator funnel
+
+Production: https://ludonio.vip (routes `/`, `/lu`, `/go/lu`, `/privacy-policy`).
+
+## Configuration (`config/site.config.json`)
+
+- `url_destinazione`: destination of the "chat with me" button (Bouncy). The 18+ check is done by the destination, not by this site.
+- `foto_a`, `foto_b`: photos in `public/`.
+- `apri_nel_browser`: shows the "Open in your browser" card inside Instagram (`public/inapp.js`). The card cannot be closed. Set to `false` to switch it off.
+- `tracking_attivo`: off by default. When off, no event is sent or recorded.
+- `email_contatto`: replace the placeholder before publishing; the privacy page hides `@example.com` addresses.
+
+## Rules
+
+- The Content-Security-Policy allows no inline scripts. Keep `assetsInlineLimit: 0`.
+- Serve the same pages and links to every visitor. No bot or reviewer filtering: Meta treats it as cloaking.

@@ -1,0 +1,31 @@
+---
+import config from '../../config/site.config.json';
+import '../styles/global.css';
+const { title, description, image = config.foto_a, robots = 'index,follow', canonicalPath = '/', inApp = true } = Astro.props;
+const host = config.dominio.replace(/\/$/, '');
+const canonical = host + canonicalPath;
+const ogImage = new URL(image, host).href;
+const colors = config.colori;
+---
+<!doctype html>
+<html lang="en" style={`--bg:${colors.sfondo};--fg:${colors.testo};--muted:${colors.secondario};--copyright:${colors.copyright};--surface:${colors.superficie}`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={colors.sfondo} />
+    <meta name="robots" content={robots} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <slot />
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+    {inApp && config.apri_nel_browser && <script is:inline src="/inapp.js" defer></script>}
+  </body>
+</html>

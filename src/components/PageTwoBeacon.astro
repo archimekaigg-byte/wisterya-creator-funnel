@@ -1,0 +1,4 @@
+<script>
+  const data=JSON.stringify({event:'page_two',referrer:document.referrer});
+  if (navigator.sendBeacon) navigator.sendBeacon('/api/events',new Blob([data],{type:'text/plain'}));
+</script>
