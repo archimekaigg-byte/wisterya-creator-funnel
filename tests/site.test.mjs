@@ -65,3 +65,12 @@ test("stats page is noindex and its data is encrypted", async () => {
 test("/me is an exact copy of the home page", () => {
   assert.equal(read('src/pages/me.astro'), read('src/pages/index.astro'));
 });
+
+test("test pages /hey and /hey/more lead only to YouTube", () => {
+  const one = read('src/pages/hey/index.astro'), two = read('src/pages/hey/more.astro');
+  assert.match(one, /href="\/hey\/more"/);
+  assert.match(one, /canonicalPath="\/hey"/);
+  assert.match(two, /https:\/\/www\.youtube\.com\/watch\?v=dQw4w9WgXcQ/);
+  assert.match(two, /canonicalPath="\/hey\/more"/);
+  assert.doesNotMatch(one + two, /url_destinazione|bouncy|\/go\//i);
+});

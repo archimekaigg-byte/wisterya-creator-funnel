@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/go/lu`, `/privacy-policy`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/hey/more`, `/go/lu`, `/privacy-policy`).
 
 ## Configuration (`config/site.config.json`)
 
@@ -14,3 +14,7 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/go/lu`, `/privacy-p
 
 - The Content-Security-Policy allows no inline scripts. Keep `assetsInlineLimit: 0`.
 - Serve the same pages and links to every visitor. No bot or reviewer filtering: Meta treats it as cloaking.
+
+## Test pages
+
+- `/hey` and `/hey/more`: copies of the two pages on new addresses. The button on `/hey/more` leads to a YouTube video, to test whether Instagram keeps the link when the destination is harmless. The other pages are unchanged.
