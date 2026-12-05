@@ -1,5 +1,5 @@
 ---
-// Test page: same look as the second page. The button leads to a harmless YouTube video.
+// Test page: same look as the second page. The button leads to a harmless video.
 import site from '../../config/site.config.json';
 import Layout from '../components/Layout.astro';
 import ProfileCard from '../components/ProfileCard.astro';
@@ -13,6 +13,6 @@ const destination = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
       <p class="page-two-copy">{site.testo_pagina_2}</p>
       <div class="cta-wrap"><a class="primary-button" id="destination-link" href={destination} rel="noopener noreferrer">{site.testo_bottone_2}</a></div>
     </div>
-    <Footer />
+    <Footer privacyHref="/privacy" />
   </main>
 </Layout>

@@ -10,7 +10,6 @@
   "testo_bottone_2": "chat with me",
   "testo_pagina_2": "More of my content. Tap below to chat with me.",
   "url_destinazione": "https://bouncy.ai/wisty",
-  "url_tracker": "",
   "link_instagram": "https://www.instagram.com/lu.donio",
   "link_snapchat": "",
   "link_tiktok": "",
@@ -23,6 +22,5 @@
     "superficie": "#121212"
   },
   "dominio": "https://ludonio.vip",
-  "tracking_attivo": false,
   "apri_nel_browser": true
 }

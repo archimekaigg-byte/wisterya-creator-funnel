@@ -1,5 +1,5 @@
 /*
- * Inside Instagram's built-in browser, asks the visitor to open the page in the phone's
+ * Inside an app's built-in browser, asks the visitor to open the page in the phone's
  * browser. The card cannot be closed. Every visitor gets the same page and the same links.
  * Nothing is sent to any server.
  */
