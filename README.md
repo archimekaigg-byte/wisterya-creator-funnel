@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/hey/more`, `/go/lu`, `/privacy-policy`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/go/lu`, `/privacy-policy`).
 
 ## Configuration (`config/site.config.json`)
 
@@ -17,4 +17,4 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/hey/more`, 
 
 ## Test pages
 
-- `/hey` and `/hey/more`: copies of the two pages on new addresses. The button on `/hey/more` leads to a YouTube video, to test whether Instagram keeps the link when the destination is harmless. The other pages are unchanged.
+- `/hey` and `/more`: copies of the two pages on two new, separate addresses. The button on `/more` leads to a YouTube video, to test whether Instagram keeps the link when the destination is harmless. The other pages are unchanged.
