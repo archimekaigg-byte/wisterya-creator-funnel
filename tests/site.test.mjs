@@ -43,20 +43,22 @@ test("/me is an exact copy of the home page", () => {
   assert.equal(read('src/pages/me.astro'), read('src/pages/index.astro'));
 });
 
-test("test pages /hey and /more lead only to YouTube", () => {
+test("test pages /hey and /more lead to bouncy.ai/ludomi", () => {
   const one = read('src/pages/hey.astro'), two = read('src/pages/more.astro');
   assert.match(one, /href="\/more"/);
   assert.match(one, /canonicalPath="\/hey"/);
-  assert.match(two, /https:\/\/www\.youtube\.com\/watch\?v=dQw4w9WgXcQ/);
+  assert.match(two, /href=\{destination\}/);
+  assert.match(two, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
   assert.match(two, /canonicalPath="\/more"/);
-  assert.doesNotMatch(one + two, /url_destinazione|bouncy|\/go\//i);
+  assert.doesNotMatch(one + two, /url_destinazione|youtube|\/go\//i);
 });
 
 test("test pages and their privacy page name no platform", () => {
-  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro'].map(read).join('\n');
+  // The destination address on /more is the only external name allowed.
+  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro'].map(read).join('\n').replace('https://bouncy.ai/ludomi', '');
   assert.match(read('src/pages/hey.astro'), /privacyHref="\/privacy"/);
   assert.match(read('src/pages/more.astro'), /privacyHref="\/privacy"/);
-  assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube\b(?!\.com\/watch)|\/lu\b|\/go\//i);
+  assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube|\/lu\b|\/go\//i);
 });
 
 test("no leftover tracking code", () => {

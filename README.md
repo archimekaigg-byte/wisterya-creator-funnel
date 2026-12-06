@@ -16,7 +16,7 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/go
 
 ## Test pages
 
-- `/hey` and `/more`: copies of the two pages on two new, separate addresses. The button on `/more` leads to a YouTube video, to test whether Instagram keeps the link when the destination is harmless.
+- `/hey` and `/more`: copies of the two pages on two new, separate addresses. The button on `/more` leads to `https://bouncy.ai/ludomi`.
 - The test pages show no social links, and their footer links to `/privacy`, a privacy page that names no company or service. The other pages are unchanged.
 
 ## Statistics

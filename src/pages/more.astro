@@ -1,10 +1,10 @@
 ---
-// Test page: same look as the second page. The button leads to a harmless video.
+// Test page: same look as the second page, on its own address.
 import site from '../../config/site.config.json';
 import Layout from '../components/Layout.astro';
 import ProfileCard from '../components/ProfileCard.astro';
 import Footer from '../components/Footer.astro';
-const destination = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+const destination = 'https://bouncy.ai/ludomi';
 ---
 <Layout title={`${site.nome} | Chat`} description={site.testo_pagina_2} image={site.foto_b} robots="noindex,nofollow" canonicalPath="/more">
   <main class="site-shell page-two">
