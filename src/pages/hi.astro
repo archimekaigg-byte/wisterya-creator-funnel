@@ -1,0 +1,17 @@
+---
+// Test page: same look as the home page, on a new address. Its button leads to /here.
+import site from '../../config/site.config.json';
+import Layout from '../components/Layout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import Footer from '../components/Footer.astro';
+const description = site.nome + ' (' + site.handle + '). ' + site.bio;
+---
+<Layout title={site.nome + ' | ' + site.handle} description={description} image={site.foto_a} canonicalPath="/hi">
+  <main class="site-shell">
+    <div class="content">
+      <ProfileCard />
+      <div class="cta-wrap"><a class="primary-button" id="more-link" href="/here"><span>{site.testo_bottone_1}</span><span aria-hidden="true"> →</span></a></div>
+    </div>
+    <Footer privacyHref="/policy" />
+  </main>
+</Layout>

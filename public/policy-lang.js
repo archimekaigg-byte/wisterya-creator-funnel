@@ -1,4 +1,4 @@
-// Language switch for /privacy.
+// Language switch for the neutral privacy pages.
 (function () {
   var buttons = document.querySelectorAll('[data-lang]');
   buttons.forEach(function (button) {

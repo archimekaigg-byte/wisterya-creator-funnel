@@ -1,0 +1,48 @@
+---
+// Neutral privacy page for the test pages. It names no company or service.
+import config from '../../config/site.config.json';
+import Layout from './Layout.astro';
+const { canonicalPath, backHref } = Astro.props;
+---
+<Layout title={`Privacy Policy | ${config.nome}`} description={`Privacy policy of the ${config.nome} website.`} canonicalPath={canonicalPath} inApp={false}>
+  <main class="policy-shell">
+    <a href={backHref}>← Back to profile</a>
+    <h1>Privacy Policy</h1>
+    <nav class="policy-switch" aria-label="Policy language"><button type="button" data-lang="it" aria-pressed="true">Italiano</button><button type="button" data-lang="en" aria-pressed="false">English</button></nav>
+
+    <section data-section="it" lang="it">
+      <h2>Titolare e contatti</h2>
+      <p>Sito di {config.nome}. Il contatto per le richieste sulla privacy è in fase di aggiornamento.</p>
+      <h2>Dati trattati</h2>
+      <p>Il fornitore che ospita il sito tratta nei propri log tecnici dati come indirizzo IP, data e ora, pagina richiesta e tipo di browser, per erogare le pagine e proteggere il servizio. La base giuridica è il legittimo interesse al funzionamento e alla sicurezza del sito.</p>
+      <p>Il sito conta in forma aggregata visite e pagine viste (paese, tipo di dispositivo, browser, sito di provenienza). Non usa cookie, non identifica le singole persone e non le segue tra siti diversi. I dati sono consultabili solo dai gestori del sito.</p>
+      <h2>Cookie e browser</h2>
+      <p>Le pagine non impostano cookie di profilazione e non caricano strumenti pubblicitari.</p>
+      <p>Quando la pagina è aperta dentro un'app, il sito legge sul tuo dispositivo il tipo di browser per proporti di aprirla nel browser del telefono. Queste informazioni non vengono inviate al sito. Il pulsante «Copy link» copia l'indirizzo della pagina negli appunti.</p>
+      <h2>Verifica dell'età</h2>
+      <p>Questo sito non chiede né registra la tua età. La verifica 18+ è gestita dal servizio esterno a cui il pulsante porta.</p>
+      <h2>Collegamenti esterni</h2>
+      <p>I pulsanti possono portare a siti di terzi, che trattano i dati secondo le proprie informative.</p>
+      <h2>Diritti</h2>
+      <p>Nei casi previsti dal GDPR puoi chiedere accesso, rettifica, cancellazione, limitazione o opporti al trattamento. Puoi inoltre presentare reclamo al Garante per la protezione dei dati personali.</p>
+    </section>
+
+    <section data-section="en" lang="en" hidden>
+      <h2>Controller and contact</h2>
+      <p>Website of {config.nome}. The contact address for privacy requests is being updated.</p>
+      <h2>Data processed</h2>
+      <p>The hosting provider processes technical log data such as IP address, date and time, requested page and browser type in order to deliver the pages and protect the service. The legal basis is the legitimate interest in running a secure website.</p>
+      <p>The site counts visits and page views in aggregate form (country, device type, browser, referring site). It uses no cookies, does not identify individuals and does not track them across sites. Only the site operators can see the data.</p>
+      <h2>Cookies and browser</h2>
+      <p>The pages set no profiling cookies and load no advertising tools.</p>
+      <p>When the page is opened inside an app, the site reads your browser type on your device to suggest opening it in your phone's browser. This information is not sent to the site. “Copy link” copies the page address to your clipboard.</p>
+      <h2>Age verification</h2>
+      <p>This site does not ask for or record your age. The 18+ check is handled by the external service the button leads to.</p>
+      <h2>External links</h2>
+      <p>Buttons may lead to third-party websites, which process data under their own policies.</p>
+      <h2>Your rights</h2>
+      <p>Where the GDPR grants them, you may request access, rectification, erasure or restriction, or object to processing. You may also complain to your data protection authority.</p>
+    </section>
+  </main>
+  <script is:inline src="/policy-lang.js" defer></script>
+</Layout>
