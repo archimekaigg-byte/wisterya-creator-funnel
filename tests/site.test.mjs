@@ -68,3 +68,7 @@ test("no leftover tracking code", () => {
   assert.equal(site.url_tracker, undefined);
   assert.doesNotMatch(read('vercel.json'), /api\//);
 });
+
+test("stylesheet keeps a fixed name", () => {
+  assert.match(read('astro.config.mjs'), /_astro\/_slug_\.\[hash\]\[extname\]/);
+});
