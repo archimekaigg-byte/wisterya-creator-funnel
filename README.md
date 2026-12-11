@@ -23,5 +23,6 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi
 
 - Visits are counted with Vercel Web Analytics (no cookies).
 - `/stats`: password-protected summary. The data in `public/stats/data.json` is encrypted with `tools/make-stats.mjs`.
+- Automatic refresh: a scheduled task reads Vercel Web Analytics for both projects, runs `tools/build-stats.mjs` (labels and paths per flow are in `tools/stats-config.json`) and pushes only `public/stats/data.json`. When a new address is added, add its label and flow to `tools/stats-config.json`.
 
 - Stories link: `/now`, one page whose button leads to `https://bouncy.ai/ludomi`. Its footer links to `/info` (back to `/now`).

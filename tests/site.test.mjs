@@ -80,3 +80,10 @@ test("stories page /now leads straight to bouncy.ai/ludomi", () => {
   assert.match(now, /privacyHref="\/info"/);
   assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/now"/);
 });
+
+test("stats config covers both sites and their flows", () => {
+  const cfg = JSON.parse(read('tools/stats-config.json'));
+  assert.deepEqual(cfg.sites.map((s) => s.projectId), ['prj_AU5Y7EJL412WRsvQnfUHQyMFDTIr', 'prj_y7RrZa8J3xBilBRwQAxYASgES94W']);
+  for (const s of cfg.sites) for (const f of s.flows) assert.ok(f.first.length && 'second' in f);
+  assert.match(read('tools/build-stats.mjs'), /make-stats\.mjs/);
+});

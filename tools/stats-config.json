@@ -1,0 +1,25 @@
+{
+  "since": "2026-12-01",
+  "sites": [
+    {
+      "name": "Lu (ludonio.vip)",
+      "projectId": "prj_AU5Y7EJL412WRsvQnfUHQyMFDTIr",
+      "labels": { "/": "Home", "/go/lu": "Seconda pagina", "/lu": "Home (copia)", "/me": "Home (copia)", "/hey": "Prova 1", "/more": "Prova 1, seconda pagina", "/hey/more": "Prova 1, vecchio indirizzo", "/hi": "Prova 2", "/here": "Prova 2, seconda pagina", "/now": "Storie", "/privacy-policy": "Privacy", "/privacy": "Privacy prove", "/policy": "Privacy prove", "/info": "Privacy storie" },
+      "flows": [
+        { "name": "Principale", "first": ["/", "/lu", "/me"], "second": "/go/lu" },
+        { "name": "Prova 1", "first": ["/hey"], "second": "/more" },
+        { "name": "Prova 2", "first": ["/hi"], "second": "/here" },
+        { "name": "Storie", "first": ["/now"], "second": null }
+      ]
+    },
+    {
+      "name": "Alessia (alessialions.vip)",
+      "projectId": "prj_y7RrZa8J3xBilBRwQAxYASgES94W",
+      "labels": { "/hi": "Bio", "/here": "Bio, seconda pagina", "/now": "Storie", "/": "Home", "/alessia": "Home (vecchia)", "/go/alessia": "Seconda pagina (vecchia)", "/policy": "Privacy bio", "/info": "Privacy storie", "/privacy-policy": "Privacy" },
+      "flows": [
+        { "name": "Bio", "first": ["/hi"], "second": "/here" },
+        { "name": "Storie", "first": ["/now"], "second": null }
+      ]
+    }
+  ]
+}
