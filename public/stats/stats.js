@@ -58,10 +58,16 @@
   $("f").addEventListener("submit", function (ev) {
     ev.preventDefault(); $("err").textContent = "";
     var btn = ev.target.querySelector("button"); btn.disabled = true;
-    fetch("/stats/data.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
-      return crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value), "PBKDF2", false, ["deriveKey"]).then(function (k) {
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb(p.salt), iterations: p.it, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb(p.iv) }, key, unb(p.ct)); });
+    var get = function (u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }); };
+    Promise.all([get("/stats/key.json"), get("/stats/data.json")]).then(function (files) {
+      var k = files[0], p = files[1];
+      return crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb(k.salt), iterations: k.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      }).then(function (pwKey) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb(k.iv) }, pwKey, unb(k.ct)); })
+      .then(function (pkcs8) { return crypto.subtle.importKey("pkcs8", pkcs8, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]); })
+      .then(function (priv) { return crypto.subtle.decrypt({ name: "RSA-OAEP" }, priv, unb(p.wk)); })
+      .then(function (raw) { return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); })
+      .then(function (aes) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb(p.iv) }, aes, unb(p.ct)); });
     }).then(function (buf) {
       var d = JSON.parse(new TextDecoder().decode(buf));
       $("f").style.display = "none";

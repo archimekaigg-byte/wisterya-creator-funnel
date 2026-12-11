@@ -34,6 +34,8 @@ test("stats page is noindex and its data is encrypted", async () => {
   const { readFileSync } = await import("node:fs");
   const html = readFileSync(new URL("../public/stats/index.html", import.meta.url), "utf8");
   const data = readFileSync(new URL("../public/stats/data.json", import.meta.url), "utf8");
+  const key = JSON.parse(readFileSync(new URL("../public/stats/key.json", import.meta.url), "utf8"));
+  assert.ok(key.ct && key.salt && JSON.parse(data).wk);
   assert.match(html, /noindex/);
   assert.doesNotMatch(data, /"visitors"|"pageviews"|"name"/);
   assert.ok(JSON.parse(data).ct);
