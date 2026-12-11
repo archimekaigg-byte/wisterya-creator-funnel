@@ -61,7 +61,7 @@ for (const [first, second, policy] of [['hey', 'more', 'privacy']]) {
 
 test("test pages and their privacy page name no platform", () => {
   // The destination address on /more is the only external name allowed.
-  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
+  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/view.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
   assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube|\/lu\b|\/go\//i);
 });
 
@@ -75,12 +75,19 @@ test("stylesheet keeps a fixed name", () => {
   assert.match(read('astro.config.mjs'), /_astro\/_slug_\.\[hash\]\[extname\]/);
 });
 
-test("stories page /now leads straight to bouncy.ai/ludomi", () => {
-  const now = read('src/pages/now.astro');
-  assert.match(now, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
-  assert.match(now, /canonicalPath="\/now"/);
-  assert.match(now, /privacyHref="\/info"/);
-  assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/now"/);
+test("stories link: /now only asks to open /view, /view leads to bouncy.ai/ludomi", () => {
+  const now = read('src/pages/now.astro'), view = read('src/pages/view.astro'), bridge = read('public/bridge.js');
+  assert.match(now, /'\/view'/);
+  assert.match(now, /data-target=\{next\}/);
+  assert.match(now, /inApp=\{false\}/);
+  assert.doesNotMatch(now, /bouncy|ProfileCard|destination/i);
+  assert.match(view, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
+  assert.match(view, /canonicalPath="\/view"/);
+  assert.match(view, /privacyHref="\/info"/);
+  assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/view"/);
+  assert.match(bridge, /location\.replace\(target\)/);
+  assert.match(bridge, /intent:\/\//);
+  assert.match(bridge, /instagram:\/\/extbrowser/);
 });
 
 test("stats config covers both sites and their flows", () => {

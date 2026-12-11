@@ -12,12 +12,13 @@
         "/hey": "Prova 1",
         "/more": "Prova 1, seconda pagina",
         "/hey/more": "Prova 1, vecchio indirizzo",
-        "/now": "Storie",
+        "/now": "Storie (apri nel browser)",
         "/privacy-policy": "Privacy",
         "/privacy": "Privacy prove",
         "/info": "Privacy storie",
         "/hi": "Prova 2 (eliminata)",
-        "/here": "Prova 2, seconda pagina (eliminata)"
+        "/here": "Prova 2, seconda pagina (eliminata)",
+        "/view": "Storie, pagina con pulsante"
       },
       "flows": [
         {
@@ -41,7 +42,7 @@
           "first": [
             "/now"
           ],
-          "second": null
+          "second": "/view"
         }
       ]
     },
@@ -51,13 +52,14 @@
       "labels": {
         "/hi": "Bio",
         "/here": "Bio, seconda pagina",
-        "/now": "Storie",
+        "/now": "Storie (apri nel browser)",
         "/": "Home",
         "/alessia": "Home (vecchia)",
         "/go/alessia": "Seconda pagina (vecchia)",
         "/policy": "Privacy bio",
         "/info": "Privacy storie",
-        "/privacy-policy": "Privacy"
+        "/privacy-policy": "Privacy",
+        "/view": "Storie, pagina con pulsante"
       },
       "flows": [
         {
@@ -72,7 +74,7 @@
           "first": [
             "/now"
           ],
-          "second": null
+          "second": "/view"
         }
       ]
     }

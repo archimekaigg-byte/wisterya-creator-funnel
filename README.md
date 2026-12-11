@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/now`, `/go/lu`, `/privacy-policy`, `/privacy`, `/info`, `/stats`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/now`, `/view`, `/go/lu`, `/privacy-policy`, `/privacy`, `/info`, `/stats`).
 
 ## Configuration (`config/site.config.json`)
 
@@ -17,7 +17,7 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/no
 ## Test pages
 
 - `/hey` → `/more`: copies of the two pages on new, separate addresses. The button on `/more` leads to `https://bouncy.ai/ludomi`. (The second test pair `/hi` → `/here` was removed on 11 Dec 2026.)
-- The test pages show no social links, and their footer links to a privacy page that names no company or service: `/privacy` (back to `/hey`) and `/info` (back to `/now`), both from `src/components/NeutralPrivacy.astro`. The other pages are unchanged.
+- The test pages show no social links, and their footer links to a privacy page that names no company or service: `/privacy` (back to `/hey`) and `/info` (back to `/view`), both from `src/components/NeutralPrivacy.astro`. The other pages are unchanged.
 
 ## Statistics
 
@@ -25,4 +25,4 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/no
 - `/stats`: password-protected summary. `tools/make-stats.mjs` encrypts the data in `public/stats/data.json` with the public key in `tools/stats-public-key.json`, so updating it needs no password. The matching private key is stored only encrypted with the page password, in `public/stats/key.json` (made once with `tools/stats-keygen.mjs`).
 - Automatic refresh: a scheduled task reads Vercel Web Analytics for both projects, runs `tools/build-stats.mjs` (labels and paths per flow are in `tools/stats-config.json`) and pushes only `public/stats/data.json`. When a new address is added, add its label and flow to `tools/stats-config.json`.
 
-- Stories link: `/now`, one page whose button leads to `https://bouncy.ai/ludomi`. Its footer links to `/info` (back to `/now`).
+- Stories link: `/now` → `/view`. `/now` only asks to open `/view` in the phone's browser (`public/bridge.js`): inside Instagram it shows the open-in-browser card, in any other browser it goes straight to `/view`. The button on `/view` leads to `https://bouncy.ai/ludomi`. Their footer links to `/info` (back to `/view`).
