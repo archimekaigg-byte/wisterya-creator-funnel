@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi`, `/here`, `/now`, `/go/lu`, `/privacy-policy`, `/privacy`, `/policy`, `/info`, `/stats`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/now`, `/go/lu`, `/privacy-policy`, `/privacy`, `/info`, `/stats`).
 
 ## Configuration (`config/site.config.json`)
 
@@ -16,8 +16,8 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi
 
 ## Test pages
 
-- `/hey` → `/more` and `/hi` → `/here`: copies of the two pages on new, separate addresses. The button on `/more` and `/here` leads to `https://bouncy.ai/ludomi`.
-- The test pages show no social links, and their footer links to a privacy page that names no company or service: `/privacy` (back to `/hey`) and `/policy` (back to `/hi`), both from `src/components/NeutralPrivacy.astro`. The other pages are unchanged.
+- `/hey` → `/more`: copies of the two pages on new, separate addresses. The button on `/more` leads to `https://bouncy.ai/ludomi`. (The second test pair `/hi` → `/here` was removed on 11 Dec 2026.)
+- The test pages show no social links, and their footer links to a privacy page that names no company or service: `/privacy` (back to `/hey`) and `/info` (back to `/now`), both from `src/components/NeutralPrivacy.astro`. The other pages are unchanged.
 
 ## Statistics
 
