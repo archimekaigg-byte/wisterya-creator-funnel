@@ -1,6 +1,6 @@
 # Lu creator funnel
 
-Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi`, `/here`, `/go/lu`, `/privacy-policy`, `/privacy`, `/policy`, `/stats`).
+Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi`, `/here`, `/now`, `/go/lu`, `/privacy-policy`, `/privacy`, `/policy`, `/info`, `/stats`).
 
 ## Configuration (`config/site.config.json`)
 
@@ -23,3 +23,5 @@ Production: https://ludonio.vip (routes `/`, `/me`, `/lu`, `/hey`, `/more`, `/hi
 
 - Visits are counted with Vercel Web Analytics (no cookies).
 - `/stats`: password-protected summary. The data in `public/stats/data.json` is encrypted with `tools/make-stats.mjs`.
+
+- Stories link: `/now`, one page whose button leads to `https://bouncy.ai/ludomi`. Its footer links to `/info` (back to `/now`).

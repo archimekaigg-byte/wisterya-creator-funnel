@@ -1,0 +1,18 @@
+---
+// Stories link: one page, same look as the second page. The button leads straight to the destination.
+import site from '../../config/site.config.json';
+import Layout from '../components/Layout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import Footer from '../components/Footer.astro';
+const destination = 'https://bouncy.ai/ludomi';
+---
+<Layout title={`${site.nome} | Chat`} description={site.testo_pagina_2} image={site.foto_b} robots="noindex,nofollow" canonicalPath="/now">
+  <main class="site-shell page-two">
+    <div class="content">
+      <ProfileCard second={true} />
+      <p class="page-two-copy">{site.testo_pagina_2}</p>
+      <div class="cta-wrap"><a class="primary-button" id="destination-link" href={destination} rel="noopener noreferrer">{site.testo_bottone_2}</a></div>
+    </div>
+    <Footer privacyHref="/info" />
+  </main>
+</Layout>

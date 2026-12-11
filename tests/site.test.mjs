@@ -59,7 +59,7 @@ for (const [first, second, policy] of [['hey', 'more', 'privacy'], ['hi', 'here'
 
 test("test pages and their privacy page name no platform", () => {
   // The destination address on /more is the only external name allowed.
-  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/hi.astro', 'src/pages/here.astro', 'src/pages/policy.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
+  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/hi.astro', 'src/pages/here.astro', 'src/pages/policy.astro', 'src/pages/now.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
   assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube|\/lu\b|\/go\//i);
 });
 
@@ -71,4 +71,12 @@ test("no leftover tracking code", () => {
 
 test("stylesheet keeps a fixed name", () => {
   assert.match(read('astro.config.mjs'), /_astro\/_slug_\.\[hash\]\[extname\]/);
+});
+
+test("stories page /now leads straight to bouncy.ai/ludomi", () => {
+  const now = read('src/pages/now.astro');
+  assert.match(now, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
+  assert.match(now, /canonicalPath="\/now"/);
+  assert.match(now, /privacyHref="\/info"/);
+  assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/now"/);
 });
