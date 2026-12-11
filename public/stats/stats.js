@@ -19,11 +19,28 @@
     w.appendChild(el("h2", s.name));
     var cards = el("div", null, "cards");
     var vis = sum(s.devices, "visitors"), pv = sum(s.days, "pageviews");
-    var go = (s.paths || []).filter(function (p) { return p.path.indexOf("/go/") === 0; });
-    [[vis, "Visitatori"], [pv, "Pagine viste"], [sum(go, "visitors"), "Arrivati alla seconda pagina"], [vis ? Math.round(100 * sum(go, "visitors") / vis) + "%" : "–", "Tasso di passaggio"]].forEach(function (c) {
+    [[vis, "Visitatori"], [pv, "Pagine viste"]].forEach(function (c) {
       var d = el("div", null, "card"); d.appendChild(el("b", String(c[0]))); d.appendChild(el("span", c[1])); cards.appendChild(d);
     });
     w.appendChild(cards);
+    var byPath = {}; (s.paths || []).forEach(function (p) { byPath[p.path] = p.visitors; });
+    if (s.flows && s.flows.length) {
+      w.appendChild(el("h3", "Percorsi"));
+      s.flows.forEach(function (f) {
+        var first = f.first.reduce(function (n, p) { return n + (byPath[p] || 0); }, 0);
+        var d = el("div", null, "row");
+        if (f.second) {
+          var second = byPath[f.second] || 0;
+          d.appendChild(el("span", f.name + " (" + f.first.join(", ") + " → " + f.second + ")"));
+          d.appendChild(el("i", first + " → " + second + (first ? " · " + Math.round(100 * second / first) + "%" : "")));
+        } else {
+          d.appendChild(el("span", f.name + " (" + f.first.join(", ") + ")"));
+          d.appendChild(el("i", first + " visitatori"));
+        }
+        w.appendChild(d);
+      });
+      w.appendChild(el("p", "Primo numero: visitatori della prima pagina. Secondo: quanti arrivano alla seconda. I clic sul pulsante finale non vengono contati.", "note"));
+    }
     w.appendChild(el("h3", "Visitatori per giorno"));
     var days = s.days || [], max = Math.max.apply(null, days.map(function (d) { return d.visitors; }).concat([1]));
     var bar = el("div", null, "bar"), dl = el("div", null, "dl");
@@ -32,10 +49,10 @@
       dl.appendChild(el("span", d.day.slice(8) + "/" + d.day.slice(5, 7)));
     });
     w.appendChild(bar); w.appendChild(dl);
-    w.appendChild(list("Pagine", s.paths, function (r) { return r.path === "/" ? "Home" : r.path; }));
+    w.appendChild(list("Pagine", s.paths, function (r) { var l = (s.labels || {})[r.path]; return l ? l + " (" + r.path + ")" : r.path; }));
     w.appendChild(list("Provenienza", s.referrers, function (r) { return r.name || "Diretto / sconosciuto"; }));
-    w.appendChild(list("Paesi", s.countries, function (r) { try { return names.of(r.name) || r.name; } catch (e) { return r.name; } }));
-    w.appendChild(list("Dispositivi", s.devices, function (r) { return r.name === "mobile" ? "Telefono" : r.name === "desktop" ? "Computer" : r.name; }));
+    w.appendChild(list("Paesi", s.countries, function (r) { if (r.name === "Others") return "Altri paesi"; try { return names.of(r.name) || r.name; } catch (e) { return r.name; } }));
+    w.appendChild(list("Dispositivi", s.devices, function (r) { return ({ mobile: "Telefono", desktop: "Computer", tablet: "Tablet" })[r.name] || "Altro"; }));
     return w;
   }
   $("f").addEventListener("submit", function (ev) {
