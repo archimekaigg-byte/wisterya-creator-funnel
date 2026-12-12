@@ -61,7 +61,7 @@ for (const [first, second, policy] of [['hey', 'more', 'privacy']]) {
 
 test("test pages and their privacy page name no platform", () => {
   // The destination address on /more is the only external name allowed.
-  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/view.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '').replaceAll('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '');
+  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/view.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
   assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube|\/lu\b|\/go\//i);
 });
 
@@ -75,13 +75,13 @@ test("stylesheet keeps a fixed name", () => {
   assert.match(read('astro.config.mjs'), /_astro\/_slug_\.\[hash\]\[extname\]/);
 });
 
-test("stories link: /now only asks to open /view, /view leads to the test video", () => {
+test("stories link: /now only asks to open /view, /view leads to the final link", () => {
   const now = read('src/pages/now.astro'), view = read('src/pages/view.astro'), bridge = read('public/bridge.js');
   assert.match(now, /'\/view'/);
   assert.match(now, /data-target=\{next\}/);
   assert.match(now, /inApp=\{false\}/);
   assert.doesNotMatch(now, /bouncy|ProfileCard|destination/i);
-  assert.match(view, /const destination = 'https:\/\/www\.youtube\.com\/watch\?v=dQw4w9WgXcQ';/);
+  assert.match(view, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
   assert.match(view, /canonicalPath="\/view"/);
   assert.match(view, /privacyHref="\/info"/);
   assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/view"/);
