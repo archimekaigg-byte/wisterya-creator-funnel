@@ -9,7 +9,7 @@
         "/go/lu": "Seconda pagina",
         "/lu": "Home (copia)",
         "/me": "Home (copia)",
-        "/hey": "Prova 1",
+        "/hey": "Prova 1 (apri nel browser dal 13 dic)",
         "/more": "Prova 1, seconda pagina",
         "/hey/more": "Prova 1, vecchio indirizzo",
         "/now": "Storie (apri nel browser)",
@@ -50,9 +50,9 @@
       "name": "Alessia (alessialions.vip)",
       "projectId": "prj_y7RrZa8J3xBilBRwQAxYASgES94W",
       "labels": {
-        "/hi": "Bio",
+        "/hi": "Bio e storie (apri nel browser dal 13 dic)",
         "/here": "Bio, seconda pagina",
-        "/now": "Storie (apri nel browser)",
+        "/now": "Storie vecchie (apri nel browser)",
         "/": "Home",
         "/alessia": "Home (vecchia)",
         "/go/alessia": "Seconda pagina (vecchia)",
@@ -63,7 +63,7 @@
       },
       "flows": [
         {
-          "name": "Bio",
+          "name": "Bio e storie",
           "first": [
             "/hi"
           ],

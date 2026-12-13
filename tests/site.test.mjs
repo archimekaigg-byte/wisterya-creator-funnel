@@ -45,23 +45,24 @@ test("/me is an exact copy of the home page", () => {
   assert.equal(read('src/pages/me.astro'), read('src/pages/index.astro'));
 });
 
-for (const [first, second, policy] of [['hey', 'more', 'privacy']]) {
-  test(`test pages /${first} and /${second} lead to bouncy.ai/ludomi`, () => {
-    const one = read(`src/pages/${first}.astro`), two = read(`src/pages/${second}.astro`);
-    assert.match(one, new RegExp(`href="/${second}"`));
-    assert.match(one, new RegExp(`canonicalPath="/${first}"`));
-    assert.match(two, /href=\{destination\}/);
-    assert.match(two, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
-    assert.match(two, new RegExp(`canonicalPath="/${second}"`));
-    assert.match(one + two, new RegExp(`privacyHref="/${policy}"`));
-    assert.match(read(`src/pages/${policy}.astro`), new RegExp(`canonicalPath="/${policy}" backHref="/${first}"`));
-    assert.doesNotMatch(one + two, /url_destinazione|youtube|\/go\//i);
-  });
-}
+test("/hey only asks to open /more, /more leads to bouncy.ai/ludomi", () => {
+  const one = read('src/pages/hey.astro'), two = read('src/pages/more.astro');
+  assert.match(one, /'\/more'/);
+  assert.match(one, /data-target=\{next\}/);
+  assert.match(one, /inApp=\{false\}/);
+  assert.match(one, /canonicalPath="\/hey"/);
+  assert.doesNotMatch(one, /bouncy|ProfileCard|destination/i);
+  assert.match(two, /href=\{destination\}/);
+  assert.match(two, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
+  assert.match(two, /canonicalPath="\/more"/);
+  assert.match(one + two, /privacyHref="\/privacy"/);
+  assert.match(read('src/pages/privacy.astro'), /canonicalPath="\/privacy" backHref="\/hey"/);
+  assert.doesNotMatch(one + two, /url_destinazione|youtube|\/go\//i);
+});
 
 test("test pages and their privacy page name no platform", () => {
-  // The destination address on /more is the only external name allowed.
-  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/view.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '');
+  // The destination addresses on /more and /view are the only external names allowed.
+  const pages = ['src/pages/hey.astro', 'src/pages/more.astro', 'src/pages/privacy.astro', 'src/pages/now.astro', 'src/pages/view.astro', 'src/pages/info.astro', 'src/components/NeutralPrivacy.astro'].map(read).join('\n').replaceAll('https://bouncy.ai/ludomi', '').replaceAll('https://bouncy.ai/wiste', '');
   assert.doesNotMatch(pages, /SocialIcons|instagram|tiktok|snapchat|bouncy|vercel|youtube|\/lu\b|\/go\//i);
 });
 
@@ -81,7 +82,7 @@ test("stories link: /now only asks to open /view, /view leads to the final link"
   assert.match(now, /data-target=\{next\}/);
   assert.match(now, /inApp=\{false\}/);
   assert.doesNotMatch(now, /bouncy|ProfileCard|destination/i);
-  assert.match(view, /const destination = 'https:\/\/bouncy\.ai\/ludomi';/);
+  assert.match(view, /const destination = 'https:\/\/bouncy\.ai\/wiste';/);
   assert.match(view, /canonicalPath="\/view"/);
   assert.match(view, /privacyHref="\/info"/);
   assert.match(read('src/pages/info.astro'), /canonicalPath="\/info" backHref="\/view"/);

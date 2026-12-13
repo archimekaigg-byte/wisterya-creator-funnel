@@ -1,17 +1,24 @@
 ---
-// Test page: same look as the home page, on a new address. Its button leads to /more.
+// Step 1: only asks to open /more in the phone's browser.
+// Inside an app's built-in browser it shows the open-in-browser card; anywhere else it goes straight to /more.
 import site from '../../config/site.config.json';
 import Layout from '../components/Layout.astro';
-import ProfileCard from '../components/ProfileCard.astro';
 import Footer from '../components/Footer.astro';
-const description = site.nome + ' (' + site.handle + '). ' + site.bio;
+const next = site.dominio.replace(/\/$/, '') + '/more';
 ---
-<Layout title={site.nome + ' | ' + site.handle} description={description} image={site.foto_a} canonicalPath="/hey">
+<Layout title={site.nome} description="Open in your browser" image={site.foto_b} robots="noindex,nofollow" canonicalPath="/hey" inApp={false}>
   <main class="site-shell">
     <div class="content">
-      <ProfileCard />
-      <div class="cta-wrap"><a class="primary-button" id="more-link" href="/more"><span>{site.testo_bottone_1}</span><span aria-hidden="true"> →</span></a></div>
+      <section class="inapp-card" aria-labelledby="bridge-title">
+        <h2 id="bridge-title">Open in your browser</h2>
+        <p>To continue, open this page in your phone’s browser.</p>
+        <a class="primary-button" id="bridge-open" href={next}>Open in browser</a>
+        <p class="inapp-help" id="bridge-help" hidden>Didn’t open? Tap the menu (⋯ or ⋮) at the top right and choose the option to open in your external browser.</p>
+        <button class="secondary-button" id="bridge-copy" type="button">Copy link</button>
+        <p class="inapp-help" id="bridge-status" aria-live="polite"></p>
+      </section>
     </div>
     <Footer privacyHref="/privacy" />
   </main>
+  <script is:inline src="/bridge.js" data-target={next} defer></script>
 </Layout>
