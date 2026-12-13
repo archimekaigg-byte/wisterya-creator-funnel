@@ -77,6 +77,24 @@
           "second": "/view"
         }
       ]
+    },
+    {
+      "name": "Lucy (lucry.online)",
+      "projectId": "prj_RG1ITpWsimaMKh6HlO2hsUMmR53u",
+      "labels": {
+        "/hi": "Bio (apri nel browser)",
+        "/here": "Bio, pagina con pulsante",
+        "/policy": "Privacy"
+      },
+      "flows": [
+        {
+          "name": "Bio",
+          "first": [
+            "/hi"
+          ],
+          "second": "/here"
+        }
+      ]
     }
   ]
 }

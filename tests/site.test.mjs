@@ -91,9 +91,9 @@ test("stories link: /now only asks to open /view, /view leads to the final link"
   assert.match(bridge, /instagram:\/\/extbrowser/);
 });
 
-test("stats config covers both sites and their flows", () => {
+test("stats config covers all three sites and their flows", () => {
   const cfg = JSON.parse(read('tools/stats-config.json'));
-  assert.deepEqual(cfg.sites.map((s) => s.projectId), ['prj_AU5Y7EJL412WRsvQnfUHQyMFDTIr', 'prj_y7RrZa8J3xBilBRwQAxYASgES94W']);
+  assert.deepEqual(cfg.sites.map((s) => s.projectId), ['prj_AU5Y7EJL412WRsvQnfUHQyMFDTIr', 'prj_y7RrZa8J3xBilBRwQAxYASgES94W', 'prj_RG1ITpWsimaMKh6HlO2hsUMmR53u']);
   for (const s of cfg.sites) for (const f of s.flows) assert.ok(f.first.length && 'second' in f);
   assert.match(read('tools/build-stats.mjs'), /make-stats\.mjs/);
 });
